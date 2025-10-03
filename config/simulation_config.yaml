@@ -1,0 +1,188 @@
+# Simulation Configuration
+simulation:
+  steps_per_year: 12
+  start_date: '2023-01-01'
+  base_resource_change:
+    economy: 0.01
+    stability: 0.005
+    technology: 0.003
+
+# Define action effects
+action_effects:
+  diplomacy:
+    resource_changes:
+      alliances: 0.1
+    relationship_impact: 0.1
+    
+  military_buildup:
+    resource_changes:
+      military: 0.15
+      economy: -0.05
+    relationship_impact: -0.05
+    
+  sanctions:
+    resource_changes:
+      economy: -0.1
+    target_effects:
+      economy: -0.2
+      stability: -0.1
+    relationship_impact: -0.3
+    
+  cyber_attack:
+    target_effects:
+      stability: -0.15
+      intelligence: -0.1
+    relationship_impact: -0.4
+    
+  trade_agreement:
+    resource_changes:
+      economy: 0.1
+    relationship_impact: 0.15
+    
+  alliance_formation:
+    resource_changes:
+      alliances: 0.2
+      military: 0.1
+    relationship_impact: 0.2
+    
+  espionage:
+    resource_changes:
+      intelligence: 0.15
+    target_effects:
+      intelligence: -0.05
+    relationship_impact: -0.5
+
+# Define regions and country groupings
+regions:
+  middle_east:
+    - Israel
+    - Iran
+    - Saudi Arabia
+    - UAE
+    - Egypt
+    - Turkey
+  europe:
+    - Germany
+    - France
+    - UK
+    - Russia
+  asia:
+    - China
+    - India
+    - Japan
+    - South Korea
+  americas:
+    - USA
+    - Canada
+    - Brazil
+
+# Historical relationships between countries (0.0 to 1.0)
+historical_relationships:
+  - ["Israel", "Iran", 0.1]
+  - ["USA", "Israel", 0.9]
+  - ["USA", "Iran", 0.1]
+  - ["Russia", "USA", 0.3]
+  - ["China", "USA", 0.4]
+  - ["USA", "Saudi Arabia", 0.7]
+  - ["Russia", "China", 0.8]
+  - ["India", "Pakistan", 0.2]
+  - ["UK", "France", 0.85]
+  - ["Turkey", "Greece", 0.3]
+
+# Country-specific configurations
+countries:
+  USA:
+    resources:
+      military: 0.95
+      economy: 0.9
+      stability: 0.8
+      alliances: 0.9
+      technology: 0.95
+      intelligence: 0.9
+      energy: 0.8
+      population: 0.85
+    weights:
+      military: 0.4
+      economy: 0.3
+      stability: 0.2
+      alliances: 0.1
+      technology: 0.2
+      intelligence: 0.2
+      
+  China:
+    resources:
+      military: 0.85
+      economy: 0.85
+      stability: 0.9
+      alliances: 0.7
+      technology: 0.8
+      intelligence: 0.8
+      energy: 0.7
+      population: 0.95
+    weights:
+      military: 0.3
+      economy: 0.4
+      stability: 0.3
+      alliances: 0.2
+      technology: 0.25
+      intelligence: 0.2
+
+  Russia:
+    resources:
+      military: 0.8
+      economy: 0.6
+      stability: 0.7
+      alliances: 0.6
+      technology: 0.7
+      intelligence: 0.8
+      energy: 0.9
+      population: 0.7
+    weights:
+      military: 0.5
+      economy: 0.2
+      stability: 0.3
+      alliances: 0.2
+      technology: 0.2
+      intelligence: 0.25
+
+  # Add more countries as needed...
+
+events:
+  - name: "Global Recession"
+    start_step: 6
+    end_step: 18
+    affected_countries: "all"
+    effects:
+      resource_changes:
+        economy: -0.3
+        stability: -0.1
+      relationship_impact: -0.1
+      
+  - name: "Oil Price Shock"
+    start_step: 12
+    end_step: 24
+    affected_countries: 
+      - USA
+      - Russia
+      - Saudi Arabia
+      - Iran
+      - UAE
+    effects:
+      resource_changes:
+        economy: 0.2  # Positive for oil exporters
+      relationship_impact: -0.05
+
+  - name: "Technological Breakthrough"
+    start_step: 30
+    end_step: 42
+    affected_countries: 
+      - USA
+      - China
+      - Japan
+      - South Korea
+      - Germany
+    effects:
+      resource_changes:
+        technology: 0.3
+        economy: 0.1
+      relationship_impact: 0.05
